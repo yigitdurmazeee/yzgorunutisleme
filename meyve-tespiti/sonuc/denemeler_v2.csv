@@ -1,0 +1,2 @@
+ad,lr,weight_decay,batch,epoch,renk,tohum,kirpma,mAP50-95,mAP50,en_iyi_epoch,sure_dk,boyut_MB,Apple,Pear,Orange,Banana,Lemon
+kirpma_05,0.01,0.0005,16,30,0.2,0,0.5,0.2914,0.4365,30,24.4,9.4,0.35,0.268,0.161,0.293,0.384
