@@ -12,6 +12,7 @@ Sınıflar: Apple, Pear, Orange, Banana, Lemon
 | Referans (varsayılan ayar, 30 epoch) | 0.264 | 0.400 |
 | Varsayılan ayar, 10 epoch | 0.270 | 0.404 |
 | Random search en iyisi (10 epoch) | 0.275 | 0.413 |
+| Rastgele kırpma (0.5, 30 epoch) | 0.291 | 0.437 |
 
 Random search'te aranan ayarlar: learning rate, weight decay, batch, renk artırma.
 20 kısa deneme (10 epoch) yapıldı, en iyi 3 ayar 30 epoch ile yeniden eğitildi.
@@ -48,7 +49,7 @@ Dosya yolları `sonuc/denemeler.csv, sonuc/random_search.json` klasörüne göre
 
 ## Sıradaki adımlar
 
-- Rastgele kırpma ile veri artırma
+
 - PSO ile ayar arama
 - INT8 dönüşümü, boyut ve hız ölçümü
 
