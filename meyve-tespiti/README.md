@@ -39,7 +39,7 @@ ayarların en iyisi 0.255'te kaldı.
     python egit.py
     python rastgele.py
 
-Dosya yolları `C:\meyve` klasörüne göre yazıldı, gerekirse kodun başından değiştirin.
+Dosya yolları `sonuc/denemeler.csv, sonuc/random_search.json` klasörüne göre yazıldı, gerekirse kodun başından değiştirin.
 
 ## Zayıf yanlar
 
