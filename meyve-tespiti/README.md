@@ -7,10 +7,16 @@ Sınıflar: Apple, Pear, Orange, Banana, Lemon
 
 ## Sonuçlar (doğrulama seti)
 
-| Yöntem | mAP50-95 | Not |
+| Yöntem | mAP50-95 | mAP50 |
 |---|---|---|
-| Referans (varsayılan ayar) | 0.264 | mAP50: 0.400, model 9.4 MB |
-| Random search (20 deneme) | 0.264 | referansı geçemedi |
+| Referans (varsayılan ayar, 30 epoch) | 0.264 | 0.400 |
+| Varsayılan ayar, 10 epoch | 0.270 | 0.404 |
+| Random search en iyisi (10 epoch) | 0.275 | 0.413 |
+
+Random search'te aranan ayarlar: learning rate, weight decay, batch, renk artırma.
+20 kısa deneme (10 epoch) yapıldı, en iyi 3 ayar 30 epoch ile yeniden eğitildi.
+Üçünde de 30 epoch daha düşük sonuç verdi: model uzun eğitimde ezberliyor.
+Random search'ün varsayılan ayara üstünlüğü (0.004) tek tohumla kesin değildir.
 
 Random search'te aranan ayarlar: learning rate, weight decay, batch, renk artırma.
 20 kısa deneme (10 epoch) yapıldı, en iyi 3 ayar 30 epoch ile yeniden eğitildi.
