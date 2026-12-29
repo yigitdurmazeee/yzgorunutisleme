@@ -12,6 +12,7 @@ from torchvision.models.detection import (
 from torchvision.models.detection import _utils as det_utils
 from torchvision.models.detection.ssdlite import SSDLiteClassificationHead
 from torchvision.transforms import v2
+from torchvision import tv_tensors
 
 KOK = r"C:\meyve\coco"
 KUCUK = r"C:\meyve\kucuk320"
@@ -21,10 +22,10 @@ BOY = 320
 
 # Optimizasyonda arayacağımız ayarlar
 VARSAYILAN = {"lr": 0.01, "weight_decay": 5e-4, "batch": 16,
-              "epoch": 30, "renk": 0.2, "tohum": 0}
+              "epoch": 30, "renk": 0.2, "tohum": 0, "kirpma": 0.0,}
 
 class Meyve(torch.utils.data.Dataset):
-    def __init__(self, ad, egitim, renk=0.0):
+    def __init__(self, ad, egitim, renk=0.0, kirpma=0.0):
         with open(os.path.join(KOK, ad + ".json"), encoding="utf8") as f:
             d = json.load(f)
         self.kutu = {g["id"]: [] for g in d["images"]}
@@ -34,6 +35,9 @@ class Meyve(torch.utils.data.Dataset):
         self.img = [g for g in d["images"] if self.kutu[g["id"]] or not egitim]
         self.egitim = egitim
         self.renk = v2.ColorJitter(renk, renk, renk)
+        self.kirpma = kirpma
+        self.kirp = v2.Compose([v2.RandomIoUCrop(), v2.SanitizeBoundingBoxes(),
+                                v2.Resize((BOY, BOY), antialias=True)])
 
     def __len__(self):
         return len(self.img)
@@ -57,6 +61,11 @@ class Meyve(torch.utils.data.Dataset):
             if random.random() < 0.5:         # yatay çevirme
                 x = x.flip(-1)
                 k[:, [0, 2]] = BOY - k[:, [2, 0]]
+            if random.random() < self.kirpma:  # rastgele bölge kes, büyüt
+                h = {"boxes": tv_tensors.BoundingBoxes(k, format="XYXY", canvas_size=(BOY, BOY)),
+                     "labels": s}
+                x, h = self.kirp(tv_tensors.Image(x), h)
+                x, k, s = x.as_subclass(torch.Tensor), h["boxes"].as_subclass(torch.Tensor), h["labels"]
         return x.float() / 255, {"boxes": k, "labels": s}, g
 
 def topla(b):
@@ -99,7 +108,7 @@ def egit(ayar, ad="referans"):
     cihaz = "cuda" if torch.cuda.is_available() else "cpu"
     amp = cihaz == "cuda"
     print("Cihaz:", cihaz, "| Ayar:", a)
-    dl = torch.utils.data.DataLoader(Meyve("egitim", True, a["renk"]), a["batch"],
+    dl = torch.utils.data.DataLoader(Meyve("egitim", True, a["renk"], a["kirpma"]), a["batch"],
                                      shuffle=True, drop_last=True, collate_fn=topla)
     m = model_kur().to(cihaz)
     opt = torch.optim.SGD(m.parameters(), a["lr"], momentum=0.9, weight_decay=a["weight_decay"])
@@ -129,7 +138,7 @@ def egit(ayar, ad="referans"):
     sonuc = {"ad": ad, **a, "mAP50-95": round(en_iyi[0], 4), "mAP50": round(en_iyi[1], 4),
              "en_iyi_epoch": en_iyi[3], "sure_dk": round((time.time() - t0) / 60, 1),
              "boyut_MB": round(os.path.getsize(yol) / 1e6, 1), **en_iyi[2]}
-    csv_yol = os.path.join(CIKTI, "denemeler.csv")
+    csv_yol = os.path.join(CIKTI, "denemeler_v2.csv")
     yeni = not os.path.exists(csv_yol)
     with open(csv_yol, "a", newline="", encoding="utf8") as f:
         w = csv.DictWriter(f, sonuc.keys())
@@ -140,4 +149,4 @@ def egit(ayar, ad="referans"):
     return sonuc
 
 if __name__ == "__main__":
-    egit({})
+    egit({"kirpma": 0.5}, "kirpma_05")
