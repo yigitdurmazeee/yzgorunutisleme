@@ -1,0 +1,244 @@
+{
+ "pso_0_0": {
+  "ayar": {
+   "lr": 0.01,
+   "weight_decay": 0.0005,
+   "kirpma": 0.5,
+   "renk": 0.2,
+   "epoch": 15
+  },
+  "map": 0.2865,
+  "epoch": 15
+ },
+ "pso_0_1": {
+  "ayar": {
+   "lr": 0.013901,
+   "weight_decay": 0.000125,
+   "kirpma": 0.058,
+   "renk": 0.254,
+   "epoch": 15
+  },
+  "map": 0.2767,
+  "epoch": 15
+ },
+ "pso_0_2": {
+  "ayar": {
+   "lr": 0.003507,
+   "weight_decay": 0.0002,
+   "kirpma": 0.07,
+   "renk": 0.045,
+   "epoch": 15
+  },
+  "map": 0.2529,
+  "epoch": 15
+ },
+ "pso_0_3": {
+  "ayar": {
+   "lr": 0.010219,
+   "weight_decay": 0.003024,
+   "kirpma": 0.124,
+   "renk": 0.112,
+   "epoch": 15
+  },
+  "map": 0.2752,
+  "epoch": 15
+ },
+ "pso_0_4": {
+  "ayar": {
+   "lr": 0.017903,
+   "weight_decay": 0.006968,
+   "kirpma": 0.577,
+   "renk": 0.198,
+   "epoch": 15
+  },
+  "map": 0.2307,
+  "epoch": 15
+ },
+ "pso_1_0": {
+  "ayar": {
+   "lr": 0.013714,
+   "weight_decay": 0.000236,
+   "kirpma": 0.586,
+   "renk": 0.175,
+   "epoch": 15
+  },
+  "map": 0.2863,
+  "epoch": 15
+ },
+ "pso_1_1": {
+  "ayar": {
+   "lr": 0.009524,
+   "weight_decay": 8.5e-05,
+   "kirpma": 0.358,
+   "renk": 0.252,
+   "epoch": 15
+  },
+  "map": 0.2688,
+  "epoch": 15
+ },
+ "pso_1_2": {
+  "ayar": {
+   "lr": 0.008035,
+   "weight_decay": 0.000503,
+   "kirpma": 0.306,
+   "renk": 0.168,
+   "epoch": 15
+  },
+  "map": 0.2797,
+  "epoch": 15
+ },
+ "pso_1_3": {
+  "ayar": {
+   "lr": 0.010393,
+   "weight_decay": 0.000381,
+   "kirpma": 0.393,
+   "renk": 0.169,
+   "epoch": 15
+  },
+  "map": 0.2771,
+  "epoch": 15
+ },
+ "pso_1_4": {
+  "ayar": {
+   "lr": 0.008475,
+   "weight_decay": 0.002007,
+   "kirpma": 0.455,
+   "renk": 0.21,
+   "epoch": 15
+  },
+  "map": 0.279,
+  "epoch": 15
+ },
+ "pso_2_0": {
+  "ayar": {
+   "lr": 0.014481,
+   "weight_decay": 0.000382,
+   "kirpma": 0.589,
+   "renk": 0.207,
+   "epoch": 15
+  },
+  "map": 0.275,
+  "epoch": 15
+ },
+ "pso_2_1": {
+  "ayar": {
+   "lr": 0.008211,
+   "weight_decay": 0.000674,
+   "kirpma": 0.353,
+   "renk": 0.219,
+   "epoch": 15
+  },
+  "map": 0.2773,
+  "epoch": 15
+ },
+ "pso_2_2": {
+  "ayar": {
+   "lr": 0.01766,
+   "weight_decay": 0.000874,
+   "kirpma": 0.515,
+   "renk": 0.265,
+   "epoch": 15
+  },
+  "map": 0.2791,
+  "epoch": 15
+ },
+ "pso_2_3": {
+  "ayar": {
+   "lr": 0.01034,
+   "weight_decay": 0.00013,
+   "kirpma": 0.645,
+   "renk": 0.236,
+   "epoch": 15
+  },
+  "map": 0.2836,
+  "epoch": 15
+ },
+ "pso_2_4": {
+  "ayar": {
+   "lr": 0.006307,
+   "weight_decay": 0.00085,
+   "kirpma": 0.434,
+   "renk": 0.205,
+   "epoch": 15
+  },
+  "map": 0.2821,
+  "epoch": 15
+ },
+ "pso_3_0": {
+  "ayar": {
+   "lr": 0.009641,
+   "weight_decay": 0.000687,
+   "kirpma": 0.573,
+   "renk": 0.223,
+   "epoch": 15
+  },
+  "map": 0.2822,
+  "epoch": 15
+ },
+ "pso_3_1": {
+  "ayar": {
+   "lr": 0.007629,
+   "weight_decay": 0.002183,
+   "kirpma": 0.431,
+   "renk": 0.174,
+   "epoch": 15
+  },
+  "map": 0.283,
+  "epoch": 15
+ },
+ "pso_3_2": {
+  "ayar": {
+   "lr": 0.012082,
+   "weight_decay": 0.000739,
+   "kirpma": 0.523,
+   "renk": 0.115,
+   "epoch": 15
+  },
+  "map": 0.2873,
+  "epoch": 15
+ },
+ "pso_3_3": {
+  "ayar": {
+   "lr": 0.010061,
+   "weight_decay": 8.4e-05,
+   "kirpma": 0.739,
+   "renk": 0.267,
+   "epoch": 15
+  },
+  "map": 0.2801,
+  "epoch": 15
+ },
+ "pso_3_4": {
+  "ayar": {
+   "lr": 0.010195,
+   "weight_decay": 0.000452,
+   "kirpma": 0.425,
+   "renk": 0.195,
+   "epoch": 15
+  },
+  "map": 0.2769,
+  "epoch": 15
+ },
+ "final_pso_3_2": {
+  "ayar": {
+   "lr": 0.012082,
+   "weight_decay": 0.000739,
+   "kirpma": 0.523,
+   "renk": 0.115,
+   "epoch": 40
+  },
+  "map": 0.2804,
+  "epoch": 40
+ },
+ "final_pso_0_0": {
+  "ayar": {
+   "lr": 0.01,
+   "weight_decay": 0.0005,
+   "kirpma": 0.5,
+   "renk": 0.2,
+   "epoch": 40
+  },
+  "map": 0.2849,
+  "epoch": 35
+ }
+}
