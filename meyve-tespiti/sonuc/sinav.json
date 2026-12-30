@@ -1,0 +1,91 @@
+{
+ "referans": {
+  "mAP50-95": 0.247,
+  "mAP50": 0.3697,
+  "Apple": 0.329,
+  "Pear": 0.157,
+  "Orange": 0.149,
+  "Banana": 0.255,
+  "Lemon": 0.345
+ },
+ "kirpma_fp32": {
+  "mAP50-95": 0.3017,
+  "mAP50": 0.4478,
+  "Apple": 0.4,
+  "Pear": 0.261,
+  "Orange": 0.137,
+  "Banana": 0.324,
+  "Lemon": 0.386
+ },
+ "kirpma_int8": {
+  "mAP50-95": 0.3059,
+  "mAP50": 0.4543,
+  "Apple": 0.415,
+  "Pear": 0.252,
+  "Orange": 0.161,
+  "Banana": 0.304,
+  "Lemon": 0.397
+ },
+ "kirpmasiz_t1": {
+  "mAP50-95": 0.2942,
+  "mAP50": 0.4104,
+  "Apple": 0.391,
+  "Pear": 0.246,
+  "Orange": 0.155,
+  "Banana": 0.323,
+  "Lemon": 0.356
+ },
+ "kirpmasiz_t2": {
+  "mAP50-95": 0.2772,
+  "mAP50": 0.3869,
+  "Apple": 0.411,
+  "Pear": 0.194,
+  "Orange": 0.145,
+  "Banana": 0.262,
+  "Lemon": 0.374
+ },
+ "kirpmasiz_t3": {
+  "mAP50-95": 0.2773,
+  "mAP50": 0.3883,
+  "Apple": 0.391,
+  "Pear": 0.243,
+  "Orange": 0.147,
+  "Banana": 0.242,
+  "Lemon": 0.364
+ },
+ "kirpmasiz_ortalama": {
+  "mAP50-95": 0.2829,
+  "std": 0.0098
+ },
+ "kirpmali_t1": {
+  "mAP50-95": 0.2659,
+  "mAP50": 0.3785,
+  "Apple": 0.406,
+  "Pear": 0.233,
+  "Orange": 0.141,
+  "Banana": 0.143,
+  "Lemon": 0.406
+ },
+ "kirpmali_t2": {
+  "mAP50-95": 0.2653,
+  "mAP50": 0.3823,
+  "Apple": 0.395,
+  "Pear": 0.193,
+  "Orange": 0.141,
+  "Banana": 0.219,
+  "Lemon": 0.379
+ },
+ "kirpmali_t3": {
+  "mAP50-95": 0.2807,
+  "mAP50": 0.3947,
+  "Apple": 0.421,
+  "Pear": 0.246,
+  "Orange": 0.149,
+  "Banana": 0.206,
+  "Lemon": 0.382
+ },
+ "kirpmali_ortalama": {
+  "mAP50-95": 0.2706,
+  "std": 0.0087
+ }
+}
