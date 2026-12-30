@@ -14,6 +14,10 @@ Sınıflar: Apple, Pear, Orange, Banana, Lemon
 | Random search en iyisi (10 epoch) | 0.275 | 0.413 |
 | Rastgele kırpma (0.5, 30 epoch) | 0.291 | 0.437 |
 | PSO en iyisi (20 deneme, 15 epoch) | 0.287 | 0.432 |
+| Yöntem | mAP50-95 ortalama | std |
+|---|---|---|
+| Kırpmasız (10 epoch) | 0.266 | 0.004 |
+| Rastgele kırpma (30 epoch) | 0.278 | 0.003 |
 
 Random search'te aranan ayarlar: learning rate, weight decay, batch, renk artırma.
 20 kısa deneme (10 epoch) yapıldı, en iyi 3 ayar 30 epoch ile yeniden eğitildi.
