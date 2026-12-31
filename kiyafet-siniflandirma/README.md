@@ -1,6 +1,6 @@
 # Kıyafet sınıflandırma (FashionMNIST)
 
-PyTorch ile sıfırdan yazılmış küçük bir CNN. 28x28 gri resimleri 10 sınıfa ayırır.
+PyTorch ile kurulmuş, hazır ağırlık kullanmadan sıfırdan eğitilmiş küçük bir CNN. 28x28 gri resimleri 10 sınıfa ayırır.
 Amaç: eğitim döngüsünü, doğrulamayı ve hata analizini öğrenmek.
 
 ## Model
