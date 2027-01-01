@@ -31,6 +31,24 @@ Model emin değilse resmi insana bırakır:
 
 Eşikler test setinde incelendi, gerçek kullanımda doğrulama setiyle seçilmelidir.
 
+## C ile çalıştırma
+
+Modelin hesabı (Conv, ReLU, MaxPool, Linear) PyTorch veya başka bir yapay zeka
+kütüphanesi kullanılmadan C ile yazıldı. Ağırlıklar `c/cevir.py` ile
+`agirlik.h` dosyasına aktarılıyor.
+
+Bir test resminde 10 sınıfın puanı PyTorch ile karşılaştırıldı, en büyük fark
+0.00001'in altında.
+
+Conv ve MaxPool aynı döngüde hesaplanıyor. Böylece ilk katmanın 50 KB'lık ara
+sonucu yerine 12,5 KB saklanıyor.
+
+    cd c
+    gcc -Wall model.c -o model.exe
+    .\model.exe
+
+Sıradaki adım: NUCLEO-G431RB (STM32G431RB) üzerinde çalıştırmak.
+
 ## Çalıştırma
 
     pip install torch torchvision
