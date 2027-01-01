@@ -47,7 +47,32 @@ sonucu yerine 12,5 KB saklanıyor.
     gcc -Wall model.c -o model.exe
     .\model.exe
 
-Sıradaki adım: NUCLEO-G431RB (STM32G431RB) üzerinde çalıştırmak.
+## STM32 üzerinde çalıştırma
+
+Model, hazır yapay zeka kütüphanesi kullanmadan yazdığım C koduyla NUCLEO-G431RB
+(Cortex-M4F, 170 MHz, 128 KB Flash, 32 KB RAM) üzerinde çalışıyor.
+Resimler bilgisayardan UART ile gönderiliyor, kart sınıf numarasını geri yolluyor.
+
+| Ölçüm | Sonuç |
+|---|---|
+| Doğruluk (ilk 1000 test resmi) | 0.909 |
+| PyTorch ile aynı cevap | 1000 / 1000 |
+| Model süresi (-O0) | 724 ms |
+| Model süresi (-O2) | 124 ms |
+| Resim başına toplam süre (UART dahil) | 195 ms |
+| Flash | 91,8 KB / 128 KB (%72) |
+| RAM | 23,9 KB / 32 KB (%75) |
+
+**Karşılaştığım hata:** İlk denemede kart 1000 resmin 920'sinde PyTorch ile aynı
+cevabı verdi. Nedeni, UART'tan gelen 1 fazla byte'ın resimleri 1 piksel kaydırmasıydı.
+100 ms boyunca veri gelmezse yarım kalan resmi silen bir kontrol ekleyince düzeldi.
+
+**Kurulum:** `stm32/STM32EDGEAI.ioc` ile CubeMX projesini oluşturun. `main.c` ve
+`model.c` dosyalarını `Core/Src`, `model.h` ve `c/agirlik.h` dosyalarını `Core/Inc`
+klasörüne kopyalayın.
+
+**Test:** `stm32/uart_test.py` içindeki `PORT` ve `KLASOR` değerlerini ayarlayıp
+çalıştırın.
 
 ## Çalıştırma
 
